@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+numpy
+neo4j
+scikit-learn
+# We remove specific versions for these to allow Linux resolution
+torch
+torch-geometric
+streamlit
+requests

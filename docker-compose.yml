@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1. The Database
+  neo4j:
+    image: neo4j:5.12
+    container_name: graph_db
+    ports:
+      - "7474:7474" # HTTP Browser
+      - "7687:7687" # Bolt Protocol
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_PLUGINS=["graph-data-science"]  # <--- ADD THIS LINE
+    volumes:
+      - ./neo4j_data:/data # Persist data so it doesn't vanish on restart
+      - ./data/processed:/var/lib/neo4j/import # Map local data for import
+
+  # 2. The Backend API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: graph_api
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_HOST=neo4j
+      - NEO4J_PASSWORD=password
+    depends_on:
+      - neo4j
+
+  # 3. The Frontend UI
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: graph_ui
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api

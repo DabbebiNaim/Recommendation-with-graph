@@ -1,0 +1,5 @@
+venv/
+neo4j_data/
+data/raw/
+__pycache__/
+.git/

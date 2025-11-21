@@ -1,0 +1,21 @@
+# Ignore Virtual Environment
+venv/
+env/
+
+# Ignore Database Volume (Heavy/Binary)
+neo4j_data/
+
+# Ignore Python Cache
+__pycache__/
+*.pyc
+
+# Ignore IDE settings
+.vscode/
+.idea/
+
+# Ignore System files
+.DS_Store
+Thumbs.db
+
+# Optional: Ignore raw data if you want, but MovieLens Small is fine to push
+# data/raw/
